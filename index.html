@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sushilkant | Portfolio</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#07111f;
+color:#fff;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#4f46e5;
+filter:blur(180px);
+top:-120px;
+left:-120px;
+opacity:.35;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:450px;
+height:450px;
+background:#00b4ff;
+filter:blur(180px);
+bottom:-120px;
+right:-120px;
+opacity:.35;
+z-index:-1;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 9%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+background:linear-gradient(90deg,#00c6ff,#8a5cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:28px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#fff;
+font-weight:500;
+transition:.3s;
+position:relative;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+color:#6cc9ff;
+}
+
+nav ul li a::after{
+content:'';
+position:absolute;
+width:0;
+height:2px;
+background:#00c6ff;
+left:0;
+bottom:-6px;
+transition:.3s;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after{
+width:100%;
+}
+
+section{
+padding:110px 10%;
+min-height:100vh;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:60px;
+}
+
+.hero h3{
+color:#89d5ff;
+font-size:22px;
+}
+
+.hero h1{
+font-size:60px;
+margin:15px 0;
+background:linear-gradient(90deg,#00c6ff,#8a5cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+line-height:1.9;
+color:#d6d6d6;
+font-size:17px;
+}
+
+.buttons{
+margin-top:35px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 30px;
+text-decoration:none;
+font-weight:bold;
+border-radius:12px;
+transition:.35s;
+}
+
+.primary{
+background:linear-gradient(90deg,#00c6ff,#7b61ff);
+color:white;
+}
+
+.secondary{
+border:2px solid #00c6ff;
+color:#00c6ff;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+.glass{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:22px;
+padding:30px;
+box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.terminal{
+font-family:monospace;
+}
+
+.terminal .top{
+display:flex;
+gap:8px;
+margin-bottom:20px;
+}
+
+.dot{
+width:13px;
+height:13px;
+border-radius:50%;
+}
+
+.red{background:#ff5f56;}
+.yellow{background:#ffbd2e;}
+.green{background:#27c93f;}
+
+.code{
+line-height:2;
+font-size:15px;
+color:#9fe5ff;
+}
+
+.title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+background:linear-gradient(90deg,#00c6ff,#8a5cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+border-radius:18px;
+padding:35px;
+border:1px solid rgba(255,255,255,.08);
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.grid2{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:30px;
+}
+
+.project-card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(18px);
+padding:30px;
+border-radius:20px;
+transition:.35s;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.project-card:hover{
+transform:translateY(-8px);
+}
+
+.project-card h3{
+color:#6ecfff;
+margin-bottom:15px;
+}
+
+.project-card p{
+line-height:1.8;
+color:#ddd;
+}
+
+.project-card a{
+display:inline-block;
+margin-top:20px;
+color:#7ad7ff;
+text-decoration:none;
+font-weight:bold;
+}
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+}
+
+.badge{
+padding:14px 25px;
+border-radius:40px;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.08);
+transition:.3s;
+}
+
+.badge:hover{
+background:linear-gradient(90deg,#00c6ff,#8a5cff);
+transform:translateY(-4px);
+}
+
+.goal{
+text-align:center;
+font-size:18px;
+line-height:2;
+max-width:900px;
+margin:auto;
+}
+
+.contact{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.contact-item{
+padding:30px;
+background:rgba(255,255,255,.05);
+border-radius:18px;
+text-align:center;
+}
+
+.contact-item a{
+color:#73d4ff;
+text-decoration:none;
+}
+
+footer{
+padding:35px;
+text-align:center;
+background:#050d18;
+color:#ccc;
+}
+
+#topBtn{
+position:fixed;
+right:25px;
+bottom:25px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:linear-gradient(90deg,#00c6ff,#8a5cff);
+color:white;
+font-size:22px;
+cursor:pointer;
+display:none;
+}
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero h1{
+font-size:45px;
+}
+
+.buttons{
+justify-content:center;
+}
+
+nav{
+padding:15px 5%;
+}
+
+nav ul{
+gap:12px;
+font-size:14px;
+flex-wrap:wrap;
+justify-content:center;
+}
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="logo">Sushilkant</div>
+
+<ul>
+<li><a href="#home" class="nav-link active">Home</a></li>
+<li><a href="#about" class="nav-link">About</a></li>
+<li><a href="#projects" class="nav-link">Projects</a></li>
+<li><a href="#skills" class="nav-link">Skills</a></li>
+<li><a href="#goals" class="nav-link">Goals</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+
+</nav>
+
+<section id="home">
+
+<div class="hero">
+
+<div>
+
+<h3>Hello, I'm</h3>
+
+<h1>Sushilkant</h1>
+
+<p>
+B.Tech Computer Science and Engineering student at REVA University.
+Passionate about software development, programming, web development,
+problem solving, and continuously learning modern technologies.
+</p>
+
+<div class="buttons">
+
+<a class="btn primary" href="#projects">View Projects</a>
+
+<a class="btn secondary" href="https://github.com/Sushilkant18" target="_blank">
+GitHub Profile
+</a>
+
+</div>
+
+</div>
+
+<div class="glass terminal">
+
+<div class="top">
+<div class="dot red"></div>
+<div class="dot yellow"></div>
+<div class="dot green"></div>
+</div>
+
+<div class="code">
+$ whoami <br>
+Sushilkant <br><br>
+
+$ education <br>
+B.Tech - Computer Science & Engineering <br>
+REVA University <br><br>
+
+$ year <br>
+2nd Year | Semester 3 | Section F <br><br>
+
+$ skills <br>
+C | Java | HTML | CSS | JavaScript <br>
+SQL | MySQL | Git | GitHub <br>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="grid2">
+
+<div class="card">
+
+<h3>Academic Information</h3>
+
+<br>
+
+<p>
+<b>Degree:</b> B.Tech – Computer Science and Engineering
+</p>
+
+<br>
+
+<p>
+<b>University:</b> REVA University
+</p>
+
+<br>
+
+<p>
+<b>Year:</b> 2nd Year
+</p>
+
+<br>
+
+<p>
+<b>Semester:</b> 3rd Semester
+</p>
+
+<br>
+
+<p>
+<b>Section:</b> F
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Profile Summary</h3>
+
+<br>
+
+<p style="line-height:1.9">
+I am a second-year Computer Science and Engineering student at REVA University.
+I enjoy programming, software development, web development, and solving coding
+problems. I continuously improve my technical knowledge through coursework,
+coding practice, and personal projects while preparing for future internship and
+software engineering opportunities.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title">Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+
+<h3>Personal Portfolio Website</h3>
+
+<p>
+
+Developed using HTML, CSS, and JavaScript.
+
+Displays my introduction, academic background,
+technical skills, projects, career goals,
+and contact information in a modern responsive layout.
+
+</p>
+
+<a href="https://github.com/Sushilkant18/Portfolio-personal-information-" target="_blank">
+View Repository →
+</a>
+
+</div>
+
+<div class="project-card">
+
+<h3>Git and GitHub Practice</h3>
+
+<p>
+
+Learned Git and GitHub for version control and repository management.
+
+Practised creating repositories, committing code,
+pushing changes, and maintaining projects.
+
+</p>
+
+<a href="https://github.com/Sushilkant18" target="_blank">
+GitHub Profile →
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title">Technical Skills</h2>
+
+<div class="skills">
+
+<div class="badge">C</div>
+<div class="badge">Java</div>
+<div class="badge">HTML</div>
+<div class="badge">CSS</div>
+<div class="badge">JavaScript</div>
+<div class="badge">SQL</div>
+<div class="badge">MySQL</div>
+<div class="badge">Git</div>
+<div class="badge">GitHub</div>
+<div class="badge">Visual Studio Code</div>
+<div class="badge">Object-Oriented Programming</div>
+<div class="badge">Data Structures & Algorithms</div>
+<div class="badge">Problem Solving</div>
+
+</div>
+
+</section>
+
+<section id="goals">
+
+<h2 class="title">Career Goal</h2>
+
+<div class="glass goal">
+
+My goal is to strengthen my programming fundamentals,
+improve my problem-solving skills,
+build practical software projects,
+and prepare myself for future software engineering
+and internship opportunities by continuously learning
+modern technologies and developing real-world applications.
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title">Contact</h2>
+
+<div class="contact">
+
+<div class="contact-item">
+
+<h3>Email</h3>
+
+<br>
+
+<a href="mailto:sushilmulge56@gmail.com">
+sushilmulge56@gmail.com
+</a>
+
+</div>
+
+<div class="contact-item">
+
+<h3>GitHub Username</h3>
+
+<br>
+
+<a href="https://github.com/Sushilkant18" target="_blank">
+Sushilkant18
+</a>
+
+</div>
+
+<div class="contact-item">
+
+<h3>Portfolio Repository</h3>
+
+<br>
+
+<a href="https://github.com/Sushilkant18/Portfolio-personal-information-" target="_blank">
+Portfolio-personal-information-
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Sushilkant | REVA University | Computer Science & Engineering
+
+</footer>
+
+<button id="topBtn">↑</button>
+
+<script>
+
+const sections=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll",()=>{
+
+let current="";
+
+sections.forEach(section=>{
+
+const sectionTop=section.offsetTop-150;
+
+if(pageYOffset>=sectionTop){
+current=section.getAttribute("id");
+}
+
+});
+
+navLinks.forEach(link=>{
+
+link.classList.remove("active");
+
+if(link.getAttribute("href")==="#"+current){
+link.classList.add("active");
+}
+
+});
+
+const btn=document.getElementById("topBtn");
+
+if(document.documentElement.scrollTop>300){
+btn.style.display="block";
+}
+else{
+btn.style.display="none";
+}
+
+});
+
+document.getElementById("topBtn").onclick=function(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+};
+
+</script>
+
+</body>
+</html>
